@@ -1,0 +1,39 @@
+name: Publish extension release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Extension version, e.g. 0.7.16'
+        required: true
+        type: string
+      dry_run:
+        description: 'Verify the build and files without publishing'
+        default: true
+        type: boolean
+
+concurrency:
+  group: publish-extension-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.actor == 'whoisyouridol' && github.triggering_actor == 'whoisyouridol'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify and publish the extension package
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          SOURCE_ACTIONS_TOKEN: ${{ secrets.SOURCE_ACTIONS_TOKEN }}
+          RELEASE_TOKEN: ${{ !inputs.dry_run && github.token || '' }}
+        run: python3 scripts/publish-extension.py

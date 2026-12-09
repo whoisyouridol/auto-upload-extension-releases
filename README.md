@@ -2,7 +2,7 @@
 
 [Скачать установщик для Windows](https://github.com/whoisyouridol/auto-upload-extension-releases/releases/latest/download/auto-upload-setup.zip)
 
-Этот репозиторий содержит только готовые пакеты Chrome-расширения и Windows-установщик. CRM и серверный код сюда не включены. Git, Node.js и аккаунт GitHub для скачивания и обновлений не нужны.
+Этот репозиторий раздаёт готовые пакеты Chrome-расширения и Windows-установщик. Рабочие исходники хранятся в репозитории проекта. Git, Node.js и аккаунт GitHub для скачивания и обновлений не нужны.
 
 ## Первая установка
 
@@ -32,3 +32,11 @@
 **Текущий комплект использует локальные CRM/API/хранилище.** Для функций CRM нужны сервисы, настроенные владельцем приложения. Этот установщик не развёртывает их и не переносит CRM в облако.
 
 [Все выпуски](https://github.com/whoisyouridol/auto-upload-extension-releases/releases)
+
+## Выпуск новой версии
+
+1. В репозитории исходников отправьте тег, например `extension-v0.7.16`, и дождитесь успешного запуска **Extension packages**. С этого тега будут скачаны три файла для публикации.
+2. Здесь откройте **Actions → Publish extension release → Run workflow**. Выберите ветку `main` и введите версию `0.7.16`. С флажком **Verify the build and files without publishing** workflow проверит артефакт и ничего не опубликует.
+3. Для выпуска снимите флажок и запустите workflow. Он проверит коммит и SHA-256, загрузит файлы в черновик и опубликует его как **Latest**. После успешного выпуска проверьте постоянную ссылку на установщик. Повторный запуск для того же опубликованного пакета сверяет файлы без их замены.
+
+Workflow запускается от владельца `whoisyouridol`. В **Settings → Secrets and variables → Actions** настройте `SOURCE_ACTIONS_TOKEN` с правами `Actions: Read` и `Contents: Read` только для `whoisyouridol/auto-upload`. Публикация использует встроенный `GITHUB_TOKEN` этого репозитория.
