@@ -35,8 +35,10 @@
 
 ## Выпуск новой версии
 
-1. В репозитории исходников отправьте тег, например `extension-v0.7.16`, и дождитесь успешного запуска **Extension packages**. С этого тега будут скачаны три файла для публикации.
-2. Здесь откройте **Actions → Publish extension release → Run workflow**. Выберите ветку `main` и введите версию `0.7.16`. С флажком **Verify the build and files without publishing** workflow проверит артефакт и ничего не опубликует.
-3. Для выпуска снимите флажок и запустите workflow. Он проверит коммит и SHA-256, загрузит файлы в черновик и опубликует его как **Latest**. После успешного выпуска проверьте постоянную ссылку на установщик. Повторный запуск для того же опубликованного пакета сверяет файлы без их замены.
+Сборка и публикация выполняются в приватном репозитории проекта. Этот публичный репозиторий раздаёт файлы из раздела [Releases](https://github.com/whoisyouridol/auto-upload-extension-releases/releases).
 
-Workflow запускается от владельца `whoisyouridol`. В **Settings → Secrets and variables → Actions** настройте `SOURCE_ACTIONS_TOKEN` с правами `Actions: Read` и `Contents: Read` только для `whoisyouridol/auto-upload`. Публикация использует встроенный `GITHUB_TOKEN` этого репозитория.
+1. Отправьте в репозиторий исходников тег, например `extension-v0.7.16`, и дождитесь успешной сборки **Extension packages**.
+2. В репозитории исходников откройте **Publish extension release → Run workflow**. Выберите ветку `main`, введите версию `0.7.16` и оставьте флажок **Verify the build and files without publishing** для проверки пакета. [Открыть workflow](https://github.com/whoisyouridol/auto-upload/actions/workflows/publish-extension.yml).
+3. Чтобы опубликовать проверенный пакет как **Latest**, повторите запуск без флажка. После завершения проверьте постоянную ссылку на установщик. Повторный запуск для того же опубликованного пакета сверяет файлы без их замены.
+
+Workflow запускается от владельца `whoisyouridol`. Для публикации в приватном репозитории нужен секрет `RELEASE_PUBLISH_TOKEN`. Создайте fine-grained токен с доступом только к `whoisyouridol/auto-upload-extension-releases` и правом **Contents → Read and write**.
