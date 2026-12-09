@@ -198,10 +198,10 @@ def publish(version, tag, assets, commit, build_url, source_token, release_token
             "tag_name": tag, "target_commitish": "main", "name": f"Auto Upload {version}",
             "draft": True, "prerelease": False,
             "body": (
-                "Установочный комплект Auto Upload для Windows. "
-                "Скачайте auto-upload-setup.zip и запустите Install.cmd. "
-                "Для обновления используйте ярлык «Обновить Auto Upload».\n\n"
-                f"Исходный коммит: `{commit}`"
+                "Auto Upload installer for Windows. Download and extract "
+                "`auto-upload-setup.zip`, then run `Install.cmd`. "
+                "To update, click **Update** on `chrome://extensions`.\n\n"
+                f"Source commit: `{commit}`"
             ),
         })
     release_id = release["id"]

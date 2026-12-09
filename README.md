@@ -1,46 +1,40 @@
-# Auto Upload — установка и обновления
+# Auto Upload for Windows
 
-[Скачать установщик для Windows](https://github.com/whoisyouridol/auto-upload-extension-releases/releases/latest/download/auto-upload-setup.zip)
+[Download the Windows installer](https://github.com/whoisyouridol/auto-upload-extension-releases/releases/latest/download/auto-upload-setup.zip)
 
-Этот репозиторий раздаёт готовые пакеты Chrome-расширения и Windows-установщик. Рабочие исходники хранятся в репозитории проекта. Git, Node.js и аккаунт GitHub для скачивания и обновлений не нужны.
+This repository distributes the Auto Upload Chrome extension and its Windows installer. You can download and update without Git, Node.js, or a GitHub account. The application source is maintained in the project repository.
 
-## Первая установка
+## Install for the first time
 
-1. Скачайте `auto-upload-setup.zip` по ссылке выше и распакуйте весь архив.
-2. Дважды нажмите `Install.cmd` и дождитесь скачивания расширения.
-3. В Chrome откройте `chrome://extensions`, включите «Режим разработчика», нажмите «Загрузить распакованное расширение» и выберите папку, указанную установщиком. Её путь также копируется в буфер обмена.
-4. Закрепите расширение возле адресной строки. Если использовалась копия из другой папки, отключите старую копию.
+1. Download `auto-upload-setup.zip` and extract the entire archive into its own folder.
+2. Double-click `Install.cmd` and wait for the download to finish.
+3. In Chrome, open `chrome://extensions`, turn on **Developer mode**, and click **Load unpacked**. Select the `extension` folder shown by the installer. The installer copies its path to the clipboard.
+4. Pin Auto Upload to the Chrome toolbar.
 
-При первой установке папка `extension` появится рядом с `Install.cmd`. Сохраните распакованную папку на том же месте. Скачанный ZIP после установки можно удалить. Если Auto Upload уже установлен, установщик сохранит прежний путь.
+For new installations starting with setup version 0.7.20, `extension` appears alongside the extracted setup folder, one level above `Install.cmd`. Keep both folders in place. You can delete the downloaded ZIP after installation. Existing installations keep their current extension folder.
 
-## Обновление
+## Update
 
-Если вы пользовались ярлыком «Обновить Auto Upload», один раз скачайте актуальный установщик и запустите `Install.cmd`. Если расширение уже загружено из постоянной папки, нажмите ↻ на его карточке в `chrome://extensions`. Повторно выбирать папку не нужно.
+If you used an older installer with a desktop update shortcut, run the latest `Install.cmd` once. If Chrome already uses the installed extension folder, click **Reload** on the Auto Upload card.
 
-1. Завершите текущий перенос объявлений.
-2. Откройте `chrome://extensions`, включите «Режим разработчика» и нажмите верхнюю кнопку **«Обновить»**.
-3. При необходимости обновите открытые страницы Myhome, SS и CRM.
+1. Finish the current listing transfer.
+2. Go to `chrome://extensions`, turn on **Developer mode**, and click **Update** at the top.
+3. Refresh open Myhome, SS.ge, or CRM tabs if needed.
 
-Расширение проверяет новый пакет при запуске Chrome и примерно раз в две минуты. До нажатия кнопки пакет хранится отдельно от рабочих файлов.
+Auto Upload checks for a new package when Chrome starts and about every two minutes. It prepares the package in the background and applies it after you click **Update**.
 
-## Что скачивается
+## Release files
 
-- `auto-upload-extension.zip`: исполняемые файлы расширения; клиентский JavaScript доступен получателям.
-- `extension-update.json`: версия, адрес ZIP, размер и контрольная сумма SHA-256.
-- `auto-upload-setup.zip`: установщик Windows, локальный помощник обновлений и короткая инструкция.
+- `auto-upload-extension.zip` contains the Chrome extension files.
+- `extension-update.json` contains the version, download URL, size, and SHA-256 checksum.
+- `auto-upload-setup.zip` contains the Windows installer, local update helper, and setup instructions.
 
-Установщик проверяет пакет перед заменой файлов и не требует постоянно работающего локального сервера обновлений. Само расширение остаётся установленным локально в Chrome.
+Auto Upload connects to the local CRM, API, and photo storage configured by the application owner. [Browse all releases](https://github.com/whoisyouridol/auto-upload-extension-releases/releases)
 
-**Текущий комплект использует локальные CRM/API/хранилище.** Для функций CRM нужны сервисы, настроенные владельцем приложения. Этот установщик не развёртывает их и не переносит CRM в облако.
+## Publish a version
 
-[Все выпуски](https://github.com/whoisyouridol/auto-upload-extension-releases/releases)
+1. In the private source repository, push a version tag such as `extension-v0.7.20` and wait for **Extension packages** to pass.
+2. Open **Publish extension release**, choose `main`, and enter the version. Leave **Verify the build and files without publishing** selected to check the package first. [Open the publishing workflow](https://github.com/whoisyouridol/auto-upload/actions/workflows/publish-extension.yml)
+3. To make the verified release **Latest**, run the workflow again with that option cleared. Verify the permanent installer link after the run. Re-running the workflow for the same published version checks its files.
 
-## Выпуск новой версии
-
-Сборка и публикация выполняются в приватном репозитории проекта. Этот публичный репозиторий раздаёт файлы из раздела [Releases](https://github.com/whoisyouridol/auto-upload-extension-releases/releases).
-
-1. Отправьте в репозиторий исходников тег, например `extension-v0.7.16`, и дождитесь успешной сборки **Extension packages**.
-2. В репозитории исходников откройте **Publish extension release → Run workflow**. Выберите ветку `main`, введите версию `0.7.16` и оставьте флажок **Verify the build and files without publishing** для проверки пакета. [Открыть workflow](https://github.com/whoisyouridol/auto-upload/actions/workflows/publish-extension.yml).
-3. Чтобы опубликовать проверенный пакет как **Latest**, повторите запуск без флажка. После завершения проверьте постоянную ссылку на установщик. Повторный запуск для того же опубликованного пакета сверяет файлы без их замены.
-
-Workflow запускается от владельца `whoisyouridol`. Для публикации в приватном репозитории нужен секрет `RELEASE_PUBLISH_TOKEN`. Создайте fine-grained токен с доступом только к `whoisyouridol/auto-upload-extension-releases` и правом **Contents → Read and write**.
+The workflow runs as the repository owner, `whoisyouridol`. The private repository stores `RELEASE_PUBLISH_TOKEN`. Use a fine-grained token scoped to `whoisyouridol/auto-upload-extension-releases` with **Contents → Read and write**.
